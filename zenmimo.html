@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Zenmimo™ No-Pull Harness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+  <style>
+    /*===== RESET =====*/
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      font-size: 16px
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8f7f4;
+      color: #121212;
+      font-size: 1rem;
+      line-height: 1.6;
+      overflow-x: hidden;
+      max-width: 100vw
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      border: none;
+      background: none
+    }
+
+    ul {
+      list-style: none
+    }
+
+    /*===== LAYOUT =====*/
+    .page-width {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      box-sizing: border-box
+    }
+
+    /*===== ANNOUNCEMENT BAR =====*/
+    .annbar {
+      background: #dd1d1d;
+      color: #fff;
+      text-align: center;
+      padding: 1rem 1.6rem;
+      font-size: 0.875rem;
+      font-weight: 700
+    }
+
+    .annbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.6rem;
+      flex-wrap: wrap
+    }
+
+    .annbar-timer {
+      display: flex;
+      align-items: center;
+      gap: .8rem
+    }
+
+    .timer-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center
+    }
+
+    .timer-digits {
+      font-size: 1rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums
+    }
+
+    .timer-label {
+      font-size: 0.625rem;
+      letter-spacing: .05em;
+      opacity: .85
+    }
+
+    .timer-colon {
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 0 .2rem
+    }
+
+    /*===== PRODUCT SECTION =====*/
+    .product-grid {
+      display: block;
+      padding-top: 0;
+      padding-bottom: 3.6rem;
+      width: 100%;
+      overflow: hidden
+    }
+
+    @media(min-width:750px) {
+      .product-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 55%) minmax(0, 45%);
+        gap: 4rem;
+        align-items: start;
+        padding-top: 3.6rem;
+        overflow: visible
+      }
+    }
+
+    /*===== MEDIA GALLERY =====*/
+    .media-gallery {
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    @media(min-width:750px) {
+      .media-gallery {
+        position: sticky;
+        top: 1.6rem
+      }
+    }
+
+    .main-media {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #eee;
+      border-radius: 1.2rem;
+      display: block;
+      position: relative
+    }
+
+    .main-media::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #eee 25%, #e0e0e0 50%, #eee 75%);
+      background-size: 200% 100%;
+      animation: skeleton 1.4s infinite;
+      border-radius: 1.2rem;
+      z-index: 0
+    }
+
+    @keyframes skeleton {
+      0% {
+        background-position: 200% 0
+      }
+
+      100% {
+        background-position: -200% 0
+      }
+    }
+
+    .main-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+      display: block;
+      transition: opacity .25s ease;
+      position: relative;
+      z-index: 1
+    }
+
+    /* ===== FIX 1: THUMBNAILS — single horizontal scroll row ===== */
+    .thumbnail-list {
+      display: flex;
+      flex-direction: row;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: .6rem;
+      margin-top: 1rem;
+      width: 100%;
+      padding-bottom: .4rem
+    }
+
+    .thumbnail-list::-webkit-scrollbar {
+      display: none
+    }
+
+    .thumbnail-list li {
+      flex: 0 0 4.8rem;
+      width: 4.8rem;
+      height: 4.8rem;
+      border-radius: .6rem;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: border-color .2s
+    }
+
+    .thumbnail-list li.active,
+    .thumbnail-list li:hover {
+      border-color: #1f2937
+    }
+
+    .thumbnail-list li img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    /*===== PRODUCT INFO =====*/
+    .product-info {
+      padding: 2rem 0;
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box
+    }
+
+    @media(min-width:750px) {
+      .product-info {
+        padding: 0
+      }
+    }
+
+    /* ===== FIX 2: RATING STRIP — smaller stars, no overflow ===== */
+    .cr-rating-strip {
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+      margin-bottom: 1.5rem
+    }
+
+    .cr-rating-top {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      flex-wrap: nowrap;
+      overflow: visible
+    }
+
+    .cr-stars {
+      height: 1.5rem;
+      width: auto;
+      flex-shrink: 0
+    }
+
+    .cr-rating-text {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      display: flex;
+      gap: .4rem;
+      white-space: nowrap
+    }
+
+    .cr-reco {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #111827;
+      letter-spacing: -.01em
+    }
+
+    /* Title */
+    .product-title {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.2
+    }
+
+    /* Bullets */
+    .product-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      margin-bottom: 1.5rem
+    }
+
+    .product-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: .8rem;
+      font-size: 0.9375rem
+    }
+
+    .product-bullets .material-symbols-outlined {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      margin-top: .1rem
+    }
+
+    /* Size guide btn */
+    .size-guide-btn {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: #121212;
+      margin-bottom: 1.5rem;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer
+    }
+
+    /* Variant selectors */
+    .variant-section {
+      margin-bottom: 1.5rem
+    }
+
+    .variant-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: .8rem;
+      display: block
+    }
+
+    .color-pills {
+      display: flex;
+      gap: .8rem;
+      flex-wrap: wrap
+    }
+
+    .color-pill {
+      padding: .8rem 1.6rem;
+      border-radius: 4rem;
+      border: 1px solid rgba(31, 41, 55, .55);
+      font-size: 0.875rem;
+      background: #fff;
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .color-pill.active,
+    .color-pill:hover {
+      border-color: #1f2937;
+      border-width: 2px;
+      background: #f8f7f4
+    }
+
+    .size-select-wrap {
+      position: relative
+    }
+
+    .size-select {
+      width: 100%;
+      padding: 1.2rem 1.6rem;
+      border: 1px solid rgba(31, 41, 55, .2);
+      border-radius: .6rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9375rem;
+      background: #fff;
+      appearance: none;
+      cursor: pointer
+    }
+
+    .size-caret {
+      position: absolute;
+      right: 1.4rem;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      width: 1rem
+    }
+
+    /* Bundle */
+    .bundle-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.4rem
+    }
+
+    .bundle-option {
+      display: grid;
+      grid-template-columns: auto auto 1fr auto;
+      grid-template-rows: auto auto;
+      align-items: center;
+      column-gap: 1rem;
+      padding: 1.4rem 1.2rem;
+      cursor: pointer;
+      border: 1.5px solid rgba(31, 41, 55, .2);
+      border-radius: 1.2rem;
+      position: relative;
+      transition: background .15s, border-color .15s;
+      background: #fff;
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0
+    }
+
+    .bundle-option.selected {
+      border-color: #1f2937;
+      border-width: 2px;
+      background: #f8f7f4
+    }
+
+    .bundle-option input[type="radio"] {
+      display: none
+    }
+
+    .bundle-radio {
+      grid-column: 1;
+      grid-row: 1;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      border: 2px solid #1f2937;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff
+    }
+
+    .bundle-option.selected .bundle-radio {
+      background: #1f2937
+    }
+
+    .bundle-option.selected .bundle-radio::after {
+      content: '';
+      width: .8rem;
+      height: .8rem;
+      border-radius: 50%;
+      background: #fff
+    }
+
+    .bundle-img-wrap {
+      grid-column: 2;
+      grid-row: 1;
+      position: relative;
+      width: 5.6rem;
+      height: 5.6rem;
+      flex-shrink: 0
+    }
+
+    .bundle-img {
+      width: 5.6rem;
+      height: 5.6rem;
+      border-radius: .8rem;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      border: 1px solid rgba(0, 0, 0, .08)
+    }
+
+    .bundle-img--back2 {
+      transform: translate(-6px, -6px);
+      opacity: .45;
+      z-index: 0
+    }
+
+    .bundle-img--back {
+      transform: translate(-3px, -3px);
+      opacity: .7;
+      z-index: 1
+    }
+
+    .bundle-img--front {
+      z-index: 2
+    }
+
+    .bundle-title {
+      grid-column: 3;
+      grid-row: 1;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #111827
+    }
+
+    .bundle-prices {
+      grid-column: 4;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: .2rem
+    }
+
+    .bundle-price {
+      font-size: 1.0625rem;
+      font-weight: 800;
+      color: #111827
+    }
+
+    .bundle-compare {
+      font-size: 0.8125rem;
+      color: #9ca3af;
+      text-decoration: line-through
+    }
+
+    .bundle-selects {
+      grid-column: 2 / 5;
+      grid-row: 2;
+      display: none;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap
+    }
+
+    .bundle-option.selected .bundle-selects {
+      display: flex
+    }
+
+    .bundle-selects-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #6b7280
+    }
+
+    .bundle-selects-row {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      flex-wrap: wrap;
+      width: 100%
+    }
+
+    @media(max-width:749px) {
+      .bundle-select {
+        font-size: 0.75rem;
+        padding: .4rem 2.4rem .4rem .8rem
+      }
+
+      .bundle-title {
+        font-size: 0.875rem
+      }
+
+      .bundle-price {
+        font-size: 0.9375rem
+      }
+
+      .bundle-img-wrap {
+        width: 4.4rem;
+        height: 4.4rem
+      }
+
+      .bundle-img {
+        width: 4.4rem;
+        height: 4.4rem
+      }
+    }
+
+    .bundle-select-group {
+      display: flex;
+      align-items: center;
+      gap: .5rem
+    }
+
+    .bundle-select-num {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: #374151
+    }
+
+    .bundle-select {
+      padding: .5rem 2.8rem .5rem 1rem;
+      border: 1px solid rgba(31, 41, 55, .3);
+      border-radius: .6rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      background: #fff;
+      appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z' fill='%231f2937'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right .8rem center
+    }
+
+    /* Badge */
+    .bundle-badge {
+      position: absolute;
+      top: -1px;
+      right: 1.4rem;
+      background: #1f2937;
+      color: #fff;
+      font-size: 0.71875rem;
+      font-weight: 700;
+      padding: .4rem 1.1rem;
+      border-radius: 0 0 1rem 1rem
+    }
+
+    /* ATC */
+    .atc-button {
+      width: 100%;
+      padding: 1.6rem 2.4rem;
+      background: #1f2937;
+      color: #fff;
+      border: none;
+      border-radius: .6rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: .8rem;
+      transition: opacity .2s;
+      cursor: pointer
+    }
+
+    .atc-button:hover {
+      opacity: .9
+    }
+
+    .atc-button:disabled {
+      opacity: .6;
+      cursor: not-allowed
+    }
+
+    .atc-feedback {
+      text-align: center;
+      font-size: 0.8125rem;
+      min-height: 1.8rem;
+      margin-bottom: 1.6rem;
+      font-weight: 600;
+    }
+
+    .atc-feedback.success {
+      color: #16a34a
+    }
+
+    .atc-feedback.error {
+      color: #dc2626
+    }
+
+    /* Payment badges */
+    .payment-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      margin-bottom: 1.5rem
+    }
+
+    /* Free gifts / upsells */
+    .gifts-title {
+      font-size: 1.375rem;
+      font-weight: 800;
+      margin-bottom: 1.2rem;
+      color: #111827
+    }
+
+    /* ===== FIX 3: GIFT ITEMS — proper mobile layout, toggle visible ===== */
+    .gift-item {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      padding: 1rem 1.2rem;
+      border: 2px solid rgba(136, 162, 200, .5);
+      border-radius: 1.6rem;
+      background: #f9fafb;
+      margin-bottom: 1.2rem;
+      transition: opacity .2s, border-color .2s;
+      overflow: hidden
+    }
+
+    .gift-item.gift-off {
+      opacity: .5;
+      border-color: rgba(136, 162, 200, .2)
+    }
+
+    .gift-img {
+      width: 4.4rem;
+      height: 4.4rem;
+      object-fit: contain;
+      flex-shrink: 0
+    }
+
+    .gift-name {
+      font-size: 0.875rem;
+      font-weight: 700;
+      flex: 1;
+      color: #111827;
+      min-width: 0
+    }
+
+    .gift-price {
+      background: #88a2c8;
+      color: #111827;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: .5rem .8rem;
+      border-radius: .8rem;
+      white-space: nowrap;
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      flex-shrink: 0
+    }
+
+    .toggle-btn {
+      width: 3.8rem;
+      height: 2.2rem;
+      background: #d1d5db;
+      border-radius: 1.1rem;
+      position: relative;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background .2s
+    }
+
+    .toggle-btn.on {
+      background: #1f2937
+    }
+
+    .toggle-btn::after {
+      content: '';
+      position: absolute;
+      top: .25rem;
+      left: .25rem;
+      width: 1.7rem;
+      height: 1.7rem;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform .2s
+    }
+
+    .toggle-btn.on::after {
+      transform: translateX(1.6rem)
+    }
+
+    /* Trust bar */
+    .trust-bar {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 1.6rem;
+      flex-wrap: wrap
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: .8rem
+    }
+
+    .trust-icon {
+      width: 1.8rem;
+      height: 1.8rem;
+      object-fit: contain;
+      flex-shrink: 0
+    }
+
+    .trust-text {
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #111827
+    }
+
+    /* Alerts */
+    .alert {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      border-radius: 1.4rem;
+      padding: 1.6rem;
+      margin-bottom: 1.4rem
+    }
+
+    .alert--danger {
+      background: #fbe3e6
+    }
+
+    .alert--support {
+      background: #e9eaec
+    }
+
+    .alert-icon {
+      width: 3rem;
+      height: 3rem;
+      object-fit: contain;
+      flex-shrink: 0
+    }
+
+    .alert-line {
+      font-size: 0.875rem;
+      line-height: 1.3;
+      color: #111827;
+      font-weight: 700
+    }
+
+    /*===== SELL SECTION =====*/
+    .sell-section {
+      padding: 3.6rem 0
+    }
+
+    .sell-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem
+    }
+
+    @media(min-width:750px) {
+      .sell-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center
+      }
+
+      .sell-grid.reverse .sell-img {
+        order: 2
+      }
+
+      .sell-grid.reverse .sell-text {
+        order: 1
+      }
+    }
+
+    .sell-img-wrap {
+      position: relative;
+      padding-bottom: 66.66%;
+      overflow: hidden;
+      border-radius: 1.2rem;
+      background: #eee
+    }
+
+    .sell-img-wrap img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .sell-text {
+      padding: 2rem 0
+    }
+
+    @media(min-width:750px) {
+      .sell-text {
+        padding: 3rem 4rem
+      }
+    }
+
+    .sell-eyebrow {
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 1.2rem
+    }
+
+    .sell-heading {
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.25
+    }
+
+    .sell-body {
+      font-size: 0.875rem;
+      line-height: 1.75;
+      margin-bottom: 2.4rem
+    }
+
+    .sell-cta {
+      display: inline-block;
+      background: #1f2937;
+      color: #fff;
+      padding: 1.4rem 2.8rem;
+      border-radius: .6rem;
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem
+    }
+
+    .sell-stock {
+      font-size: 0.875rem;
+      font-weight: 800
+    }
+
+    /*===== KNOWN-ON BAR =====*/
+    .known-wrap {
+      background: #efedea;
+      padding: 2.8rem 0;
+      text-align: center;
+      width: 100vw;
+      margin-left: calc(-50vw + 50%)
+    }
+
+    .known-text {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      color: #3f3f46;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem
+    }
+
+    .known-logo {
+      max-height: 4.2rem;
+      width: auto;
+      object-fit: contain;
+      margin: 0 auto
+    }
+
+    /*===== FEATURE CARDS =====*/
+    .features-section {
+      padding: 3.6rem 0
+    }
+
+    .features-title {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 3rem
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem
+    }
+
+    @media(min-width:750px) {
+      .features-grid {
+        grid-template-columns: repeat(3, 1fr)
+      }
+    }
+
+    .feature-card {
+      background: #f3f3f3;
+      border-radius: 2rem;
+      overflow: hidden
+    }
+
+    .feature-card-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover
+    }
+
+    .feature-card-body {
+      padding: 2.4rem
+    }
+
+    .feature-card-title {
+      font-size: 1.375rem;
+      font-weight: 700;
+      margin-bottom: .8rem
+    }
+
+    .feature-card-text {
+      font-size: 0.9375rem;
+      line-height: 1.6
+    }
+
+    /*===== REVIEWS =====*/
+    .reviews-section {
+      padding: 3.6rem 0;
+      background: #efedea
+    }
+
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 2.4rem
+    }
+
+    .reviews-title {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 800;
+      margin-bottom: .8rem
+    }
+
+    .reviews-subtitle {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem
+    }
+
+    @media(min-width:750px) {
+      .reviews-grid {
+        grid-template-columns: repeat(3, 1fr)
+      }
+    }
+
+    .review-card {
+      background: #f3f3f3;
+      border-radius: 1.6rem;
+      padding: 2.4rem
+    }
+
+    .review-stars {
+      color: #00b67a;
+      font-size: 1.375rem;
+      margin-bottom: 1.2rem
+    }
+
+    .review-text {
+      font-size: 0.875rem;
+      line-height: 1.65;
+      margin-bottom: 1.6rem
+    }
+
+    .review-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem
+    }
+
+    .review-avatar {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 50%;
+      object-fit: cover
+    }
+
+    .review-name {
+      font-size: 0.875rem;
+      font-weight: 700;
+      font-style: italic
+    }
+
+    /*===== STEPS =====*/
+    .steps-section {
+      padding: 3.6rem 0;
+      background: #efedea;
+      text-align: center
+    }
+
+    .steps-title {
+      font-size: 1.625rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #1f2937;
+      letter-spacing: .06em;
+      margin-bottom: .6rem
+    }
+
+    .steps-sub {
+      font-size: 0.875rem;
+      font-weight: 800;
+      color: #8b5e3c;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 2.2rem
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.8rem;
+      max-width: 1100px;
+      margin: 0 auto
+    }
+
+    @media(min-width:750px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr)
+      }
+    }
+
+    .step-img-wrap {
+      width: 15rem;
+      height: 15rem;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 1.4rem;
+      border: 5px solid #8b5e3c;
+      background: #fff
+    }
+
+    .step-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .step-pill {
+      display: inline-block;
+      padding: 1rem 1.8rem;
+      border-radius: 1.4rem;
+      background: #ededed;
+      color: #8b5e3c;
+      font-weight: 800;
+      font-size: 0.875rem;
+      letter-spacing: .06em;
+      margin-bottom: 1.4rem
+    }
+
+    .step-heading {
+      font-size: 1.375rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #111827;
+      margin-bottom: .8rem
+    }
+
+    .step-text {
+      font-size: 1rem;
+      color: #111827;
+      opacity: .85;
+      line-height: 1.35;
+      max-width: 34rem;
+      margin: 0 auto
+    }
+
+    .steps-cta {
+      display: block;
+      width: min(72rem, 92%);
+      margin: 2.8rem auto 0;
+      padding: 1.8rem;
+      background: #1f2937;
+      color: #fff;
+      border-radius: 1.4rem;
+      font-weight: 900;
+      font-size: 0.9375rem;
+      letter-spacing: .08em;
+      text-transform: uppercase
+    }
+
+    /*===== FAQ =====*/
+    .faq-section {
+      padding: 3.6rem 0
+    }
+
+    .faq-title {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 3rem
+    }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(0, 0, 0, .12)
+    }
+
+    .faq-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.8rem 0;
+      background: none;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: left;
+      gap: 1.2rem;
+      color: #121212;
+      cursor: pointer
+    }
+
+    .faq-caret {
+      transition: transform .3s;
+      flex-shrink: 0
+    }
+
+    .faq-item.open .faq-caret {
+      transform: rotate(180deg)
+    }
+
+    .faq-answer {
+      font-size: 0.875rem;
+      line-height: 1.75;
+      padding-bottom: 1.8rem;
+      display: none
+    }
+
+    .faq-item.open .faq-answer {
+      display: block
+    }
+
+    /*===== SIZE MODAL =====*/
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, .5);
+      justify-content: center;
+      align-items: center
+    }
+
+    .modal-overlay.open {
+      display: flex
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 1.6rem;
+      padding: 3rem;
+      max-width: 50rem;
+      width: 92vw;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 2rem
+    }
+
+    /*===== STICKY ATC =====*/
+    .sticky-atc {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: #1f2937;
+      color: #fff;
+      padding: 1.2rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      box-shadow: 0 -2px 20px rgba(0, 0, 0, .2);
+      transform: translateY(100%);
+      transition: transform .3s
+    }
+
+    .sticky-atc.visible {
+      transform: translateY(0)
+    }
+
+    .sticky-atc-img {
+      width: 5rem;
+      height: 5rem;
+      border-radius: .8rem;
+      object-fit: cover;
+      flex-shrink: 0
+    }
+
+    .sticky-atc-info {
+      flex: 1
+    }
+
+    .sticky-atc-name {
+      font-size: 0.875rem;
+      font-weight: 700
+    }
+
+    .sticky-atc-price {
+      font-size: 1rem;
+      font-weight: 800
+    }
+
+    .sticky-atc-btn {
+      background: #f7931e;
+      color: #fff;
+      border: none;
+      padding: 1.2rem 2rem;
+      border-radius: .6rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer
+    }
+
+    .spacer-sticky {
+      height: 7rem
+    }
+
+    /*===== FOOTER =====*/
+    .footer {
+      background: #121212;
+      color: #fff;
+      padding: 3.2rem 0 2rem
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.4rem
+    }
+
+    @media(min-width:750px) {
+      .footer-grid {
+        grid-template-columns: 2fr 1.5fr 1.5fr
+      }
+    }
+
+    .footer-logo {
+      max-height: 4rem;
+      width: auto;
+      filter: brightness(0) invert(1);
+      margin-bottom: 1.2rem
+    }
+
+    .footer-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: .06em
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: .8rem
+    }
+
+    .footer-links a {
+      font-size: 0.875rem;
+      opacity: .7;
+      transition: opacity .2s
+    }
+
+    .footer-links a:hover {
+      opacity: 1
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      margin-top: 2.4rem;
+      padding-top: 1.6rem;
+      font-size: 0.8125rem;
+      opacity: .6
+    }
+
+    /*===== WAVE DIVIDER =====*/
+    .wave-divider {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      background: #f8f7f4
+    }
+
+    .wave-divider svg {
+      display: block;
+      width: 100%;
+      height: 5rem;
+      fill: #121212
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="annbar">
+    <div class="annbar-inner">
+      <strong>🌸 SPRING SALE – UP TO 50% OFF</strong>
+      <div class="annbar-timer">
+        <div class="timer-block"><span class="timer-digits" id="t-h">01</span><span class="timer-label">HRS</span></div>
+        <span class="timer-colon">:</span>
+        <div class="timer-block"><span class="timer-digits" id="t-m">34</span><span class="timer-label">MIN</span></div>
+        <span class="timer-colon">:</span>
+        <div class="timer-block"><span class="timer-digits" id="t-s">05</span><span class="timer-label">SEC</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT SECTION -->
+  <div class="page-width">
+    <div class="product-grid">
+
+      <!-- GALLERY -->
+      <div class="media-gallery">
+        <div class="main-media">
+          <img id="main-img" src="https://cdn.shopify.com/s/files/1/0814/2576/0471/files/2_f4abf706-75c0-4e12-be35-59dbac85722f.png?v=1774297482" alt="Zenmimo™ No-Pull Harness">
+        </div>
+        <ul class="thumbnail-list" id="thumbs">
+          <li class="active"
+            onclick="switchImg(this,'https://cdn.shopify.com/s/files/1/0814/2576/0471/files/2_f4abf706-75c0-4e12-be35-59dbac85722f.png?v=1774297482')">
+            <img src="https://www.cosyrae.com/cdn/shop/files/AlleggerisciTEeILTUOCANE.png?v=1769515344&width=150" alt="">
+          </li>
+          <li
+            onclick="switchImg(this,'https://cdn.shopify.com/s/files/1/0814/2576/0471/files/WhatsApp_Image_2026-03-22_at_23.10.55.jpg?v=1774359028')">
+            <img src="https://www.cosyrae.com/cdn/shop/files/ScegliunCOLOREperiltuoamicoaquattrozampe_def5459f-ae91-4142-90d8-e2304fbfc29b.png?v=1769515498&width=150" alt="">
+          </li>
+          <li
+            onclick="switchImg(this,'https://cdn.shopify.com/s/files/1/0814/2576/0471/files/WhatsApp_Image_2026-03-22_at_23.09.09.jpg?v=1774359100')">
+            <img src="https://www.cosyrae.com/cdn/shop/files/Bastaconletiratedolorose.png?v=1769515498&width=150" alt="">
+          </li>
+          <li
+            onclick="switchImg(this,'https://cdn.shopify.com/s/files/1/0814/2576/0471/files/WhatsApp_Image_2026-03-22_at_23.09.08.jpg?v=1774359100')">
+            <img src="https://www.cosyrae.com/cdn/shop/files/Addaheading.png?v=1769515498&width=150" alt="">
+          </li>
+          <li
+            onclick="switchImg(this,'https://www.cosyrae.com/cdn/shop/files/Nalacamminainmodopiurilassatoalguinzaglio_etuttomoltopiutranquilloepasseggiareconNalaetornatoaesseredavverounpiacere..png?v=1769515498&width=900')">
+            <img src="https://www.cosyrae.com/cdn/shop/files/Nalacamminainmodopiurilassatoalguinzaglio_etuttomoltopiutranquilloepasseggiareconNalaetornatoaesseredavverounpiacere..png?v=1769515498&width=150" alt="">
+          </li>
+          <li onclick="switchImg(this,'https://www.cosyrae.com/cdn/shop/files/PRIMA.png?v=1769515498&width=900')">
+            <img src="https://www.cosyrae.com/cdn/shop/files/PRIMA.png?v=1769515498&width=150" alt="">
+          </li>
+          <li
+            onclick="switchImg(this,'https://cdn.shopify.com/s/files/1/0814/2576/0471/files/WhatsApp_Image_2026-03-22_at_23.09.05.jpg?v=1774359099')">
+            <img src="https://www.cosyrae.com/cdn/shop/files/Choisissezlatailleparfaiteenquelquessecondes.png?v=1769515498&width=150" alt="">
+          </li>
+          <li
+            onclick="switchImg(this,'https://cdn.shopify.com/s/files/1/0814/2576/0471/files/3_e132fb99-18b6-4509-9817-5edee7b1e334.png?v=1774297482')">
+            <img src="https://www.cosyrae.com/cdn/shop/files/3OMAGGIGRATUITI.png?v=1769515498&width=150" alt="">
+          </li>
+          <li
+            onclick="switchImg(this,'https://www.cosyrae.com/cdn/shop/files/p2-c-schwarz.webp?v=1769515498&width=900')">
+            <img src="https://www.cosyrae.com/cdn/shop/files/p2-c-schwarz.webp?v=1769515498&width=150" alt="">
+          </li>
+          <li onclick="switchImg(this,'https://www.cosyrae.com/cdn/shop/files/p2-c-rot.webp?v=1769515498&width=900')">
+            <img src="https://www.cosyrae.com/cdn/shop/files/p2-c-rot.webp?v=1769515498&width=150" alt="">
+          </li>
+          <li
+            onclick="switchImg(this,'https://www.cosyrae.com/cdn/shop/files/p2-c-hellblau.webp?v=1769515498&width=900')">
+            <img src="https://www.cosyrae.com/cdn/shop/files/p2-c-hellblau.webp?v=1769515498&width=150" alt="">
+          </li>
+          <li onclick="switchImg(this,'https://www.cosyrae.com/cdn/shop/files/p2-c-pink.webp?v=1769515498&width=900')">
+            <img src="https://www.cosyrae.com/cdn/shop/files/p2-c-pink.webp?v=1769515498&width=150" alt="">
+          </li>
+        </ul>
+      </div>
+
+      <!-- PRODUCT INFO -->
+      <div class="product-info" id="product-top">
+
+        <!-- Rating strip -->
+        <div class="cr-rating-strip">
+          <div class="cr-rating-top">
+            <img class="cr-stars" src="https://cdn.shopify.com/s/files/1/0745/8661/9956/files/0eb89afc-2ca8-44a9-a347-f77e700198db.svg?v=1769570258" alt="5 stars">
+            <div class="cr-rating-text"><span>Excellent</span><span><strong>4.5/5</strong></span></div>
+          </div>
+          <div class="cr-reco">#1 Recommended by Dog Owners</div>
+        </div>
+
+        <!-- Title -->
+        <h1 class="product-title">Zenmimo™ No-Pull Harness</h1>
+
+        <!-- Bullets -->
+        <ul class="product-bullets">
+          <li><span class="material-symbols-outlined">check_circle</span><span>Stops your dog's constant pulling</span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined">check_circle</span><span>Reduces pressure on the neck and spine</span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined">check_circle</span><span>Developed and recommended by professional dog trainers</span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined">check_circle</span><span>Easy to put on and adjust in seconds</span>
+          </li>
+        </ul>
+
+        <!-- Size guide -->
+        <button class="size-guide-btn" onclick="document.getElementById('size-modal').classList.add('open')">
+          Size Chart
+        </button>
+
+        <!-- ===== BUNDLE PICKER ===== -->
+        <div class="bundle-section">
+
+          <!-- 1x -->
+          <label class="bundle-option selected" onclick="selectBundle(this)">
+            <input type="radio" name="bundle" checked>
+            <div class="bundle-radio"></div>
+            <div class="bundle-img-wrap">
+              <img class="bundle-img bundle-img--front" src="https://cdn.shopify.com/s/files/1/0995/7736/4761/files/p2-c-schwarz.webp?v=1774273044" alt="1x">
+            </div>
+            <div class="bundle-title">1x No-Pull Harness</div>
+            <div class="bundle-prices">
+              <span class="bundle-price">€59.95</span>
+              <span class="bundle-compare">€65.95</span>
+            </div>
+            <div class="bundle-badge">Save 10%</div>
+            <div class="bundle-selects">
+              <div class="bundle-selects-label">Colour, Size</div>
+              <div class="bundle-selects-row">
+                <div class="bundle-select-group">
+                  <span class="bundle-select-num">#1</span>
+                  <select class="bundle-select bundle-colour-sel" onchange="onBundleColourChange(this)">
+                    <option value="Black">Black</option>
+                    <option value="Red">Red</option>
+                    <option value="Pink">Pink</option>
+                    <option value="Blue">Blue</option>
+                  </select>
+                  <select class="bundle-select bundle-size-sel">
+                    <option>S</option><option selected>M</option><option>L</option><option>XL</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </label>
+
+          <!-- 2x -->
+          <label class="bundle-option" onclick="selectBundle(this)">
+            <input type="radio" name="bundle">
+            <div class="bundle-radio"></div>
+            <div class="bundle-img-wrap">
+              <img class="bundle-img bundle-img--back" src="https://cdn.shopify.com/s/files/1/0995/7736/4761/files/p2-c-rot.webp?v=1774273044" alt="">
+              <img class="bundle-img bundle-img--front" src="https://cdn.shopify.com/s/files/1/0995/7736/4761/files/p2-c-schwarz.webp?v=1774273044" alt="2x">
+            </div>
+            <div class="bundle-title">2x No-Pull Harness</div>
+            <div class="bundle-prices">
+              <span class="bundle-price">€79.95</span>
+              <span class="bundle-compare">€131.90</span>
+            </div>
+            <div class="bundle-badge">Save 40%</div>
+            <div class="bundle-selects">
+              <div class="bundle-selects-label">Colour, Size</div>
+              <div class="bundle-selects-row">
+                <div class="bundle-select-group">
+                  <span class="bundle-select-num">#1</span>
+                  <select class="bundle-select bundle-colour-sel" onchange="onBundleColourChange(this)">
+                    <option value="Black">Black</option>
+                    <option value="Red">Red</option>
+                    <option value="Pink">Pink</option>
+                    <option value="Blue">Blue</option>
+                  </select>
+                  <select class="bundle-select bundle-size-sel">
+                    <option>S</option><option selected>M</option><option>L</option><option>XL</option>
+                  </select>
+                </div>
+                <div class="bundle-select-group">
+                  <span class="bundle-select-num">#2</span>
+                  <select class="bundle-select bundle-colour-sel" onchange="onBundleColourChange(this)">
+                    <option value="Black">Black</option>
+                    <option value="Red">Red</option>
+                    <option value="Pink">Pink</option>
+                    <option value="Blue">Blue</option>
+                  </select>
+                  <select class="bundle-select bundle-size-sel">
+                    <option>S</option><option selected>M</option><option>L</option><option>XL</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </label>
+
+          <!-- 3x -->
+          <label class="bundle-option" onclick="selectBundle(this)">
+            <input type="radio" name="bundle">
+            <div class="bundle-radio"></div>
+            <div class="bundle-img-wrap">
+              <img class="bundle-img bundle-img--back2" src="https://cdn.shopify.com/s/files/1/0995/7736/4761/files/p2-c-hellblau.webp?v=1774273044" alt="">
+              <img class="bundle-img bundle-img--back" src="https://cdn.shopify.com/s/files/1/0995/7736/4761/files/p2-c-rot.webp?v=1774273044" alt="">
+              <img class="bundle-img bundle-img--front" src="https://cdn.shopify.com/s/files/1/0995/7736/4761/files/p2-c-schwarz.webp?v=1774273044" alt="3x">
+            </div>
+            <div class="bundle-title">3x No-Pull Harness</div>
+            <div class="bundle-prices">
+              <span class="bundle-price">€99.95</span>
+              <span class="bundle-compare">€197.85</span>
+            </div>
+            <div class="bundle-badge">Save 50%</div>
+            <div class="bundle-selects">
+              <div class="bundle-selects-label">Colour, Size</div>
+              <div class="bundle-selects-row">
+                <div class="bundle-select-group">
+                  <span class="bundle-select-num">#1</span>
+                  <select class="bundle-select bundle-colour-sel" onchange="onBundleColourChange(this)">
+                    <option value="Black">Black</option>
+                    <option value="Red">Red</option>
+                    <option value="Pink">Pink</option>
+                    <option value="Blue">Blue</option>
+                  </select>
+                  <select class="bundle-select bundle-size-sel">
+                    <option>S</option><option selected>M</option><option>L</option><option>XL</option>
+                  </select>
+                </div>
+                <div class="bundle-select-group">
+                  <span class="bundle-select-num">#2</span>
+                  <select class="bundle-select bundle-colour-sel" onchange="onBundleColourChange(this)">
+                    <option value="Black">Black</option>
+                    <option value="Red">Red</option>
+                    <option value="Pink">Pink</option>
+                    <option value="Blue">Blue</option>
+                  </select>
+                  <select class="bundle-select bundle-size-sel">
+                    <option>S</option><option selected>M</option><option>L</option><option>XL</option>
+                  </select>
+                </div>
+                <div class="bundle-select-group">
+                  <span class="bundle-select-num">#3</span>
+                  <select class="bundle-select bundle-colour-sel" onchange="onBundleColourChange(this)">
+                    <option value="Black">Black</option>
+                    <option value="Red">Red</option>
+                    <option value="Pink">Pink</option>
+                    <option value="Blue">Blue</option>
+                  </select>
+                  <select class="bundle-select bundle-size-sel">
+                    <option>S</option><option selected>M</option><option>L</option><option>XL</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </label>
+
+        </div>
+        <!-- ===== /BUNDLE PICKER ===== -->
+
+        <!-- ATC -->
+        <button class="atc-button" id="atc-main" onclick="addToCart()">Add to Cart</button>
+        <div class="atc-feedback" id="atc-feedback"></div>
+
+        <!-- Payment badges -->
+        <ul class="payment-badges">
+          <li><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 38 24" width="38" height="24">
+              <path d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z" fill="#000"
+                opacity=".07" />
+              <path fill="#FFF" d="M35 1c1.1 0 2 .9 2 2v18c0 1.1-.9 2-2 2H3c-1.1 0-2-.9-2-2V3c0-1.1.9-2 2-2h32" />
+              <circle fill="#EB001B" cx="15" cy="12" r="7" />
+              <circle fill="#F79E1B" cx="23" cy="12" r="7" />
+              <path fill="#FF5F00"
+                d="M22 12c0-2.4-1.2-4.5-3-5.7-1.8 1.3-3 3.4-3 5.7s1.2 4.5 3 5.7c1.8-1.2 3-3.3 3-5.7z" />
+            </svg></li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 38 24" width="38" height="24">
+              <path opacity=".07"
+                d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z" />
+              <path fill="#fff" d="M35 1c1.1 0 2 .9 2 2v18c0 1.1-.9 2-2 2H3c-1.1 0-2-.9-2-2V3c0-1.1.9-2 2-2h32" />
+              <path fill="#003087"
+                d="M23.9 8.3c.2-1 0-1.7-.6-2.3-.6-.7-1.7-1-3.1-1h-4.1c-.3 0-.5.2-.6.5L14 15.6c0 .2.1.4.3.4H17l.4-3.4 1.8-2.2 4.7-2.1z" />
+              <path fill="#3086C8"
+                d="M23.9 8.3l-.2.2c-.5 2.8-2.2 3.8-4.6 3.8H18c-.3 0-.5.2-.6.5l-.6 3.9-.2 1c0 .2.1.4.3.4H19c.3 0 .5-.2.5-.4v-.1l.4-2.4v-.1c0-.2.3-.4.5-.4h.3c2.1 0 3.7-.8 4.1-3.2.2-1 .1-1.8-.4-2.4-.1-.5-.3-.7-.5-.8z" />
+              <path fill="#012169"
+                d="M23.3 8.1c-.1-.1-.2-.1-.3-.1-.1 0-.2 0-.3-.1-.3-.1-.7-.1-1.1-.1h-3c-.1 0-.2 0-.2.1-.2.1-.3.2-.3.4l-.7 4.4v.1c0-.3.3-.5.6-.5h1.3c2.5 0 4.1-1 4.6-3.8v-.2c-.1-.1-.3-.2-.5-.2h-.1z" />
+            </svg></li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 38 24" width="38" height="24">
+              <path opacity=".07"
+                d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z" />
+              <path fill="#fff" d="M35 1c1.1 0 2 .9 2 2v18c0 1.1-.9 2-2 2H3c-1.1 0-2-.9-2-2V3c0-1.1.9-2 2-2h32" />
+              <path
+                d="M28.3 10.1H28c-.4 1-.7 1.5-1 3h1.9c-.3-1.5-.3-2.2-.6-3zm2.9 5.9h-1.7c-.1 0-.1 0-.2-.1l-.2-.9-.1-.2h-2.4c-.1 0-.2 0-.2.2l-.3.9c0 .1-.1.1-.1.1h-2.1l.2-.5L27 8.7c0-.5.3-.7.8-.7h1.5c.1 0 .2 0 .2.2l1.4 6.5c.1.4.2.7.2 1.1.1.1.1.1.1.2zm-13.4-.3l.4-1.8c.1 0 .2.1.2.1.7.3 1.4.5 2.1.4.2 0 .5-.1.7-.2.5-.2.5-.7.1-1.1-.2-.2-.5-.3-.8-.5-.4-.2-.8-.4-1.1-.7-1.2-1-.8-2.4-.1-3.1.6-.4.9-.8 1.7-.8 1.2 0 2.5 0 3.1.2h.1c-.1.6-.2 1.1-.4 1.7-.5-.2-1-.4-1.5-.4-.3 0-.6 0-.9.1-.2 0-.3.1-.4.2-.2.2-.2.5 0 .7l.5.4c.4.2.8.4 1.1.6.5.3 1 .8 1.1 1.4.2.9-.1 1.7-.9 2.3-.5.4-.7.6-1.4.6-1.4 0-2.5.1-3.4-.2-.1.2-.1.2-.2.1zm-3.5.3c.1-.7.1-.7.2-1 .5-2.2 1-4.5 1.4-6.7.1-.2.1-.3.3-.3H18c-.2 1.2-.4 2.1-.7 3.2-.3 1.5-.6 3-1 4.5 0 .2-.1.2-.3.2M5 8.2c0-.1.2-.2.3-.2h3.4c.5 0 .9.3 1 .8l.9 4.4c0 .1 0 .1.1.2 0-.1.1-.1.1-.1l2.1-5.1c-.1-.1 0-.2.1-.2h2.1c0 .1 0 .1-.1.2l-3.1 7.3c-.1.2-.1.3-.2.4-.1.1-.3 0-.5 0H9.7c-.1 0-.2 0-.2-.2L7.9 9.5c-.2-.2-.5-.5-.9-.6-.6-.3-1.7-.5-1.9-.5L5 8.2z"
+                fill="#142688" />
+            </svg></li>
+        </ul>
+
+        <!-- Free gifts -->
+        <div class="gifts-title">+3 FREE SPRING GIFTS</div>
+
+        <div class="gift-item" id="gift-1">
+          <img class="gift-img" src="https://www.cosyrae.com/cdn/shop/files/leine-checkout.webp?v=1769505149&width=200" alt="Lead">
+          <div class="gift-name">Zenmimo™ Lead</div>
+          <div class="gift-price">€19.95</div>
+          <button class="toggle-btn on" aria-label="Toggle lead" onclick="toggleGift(this)"></button>
+        </div>
+        <div class="gift-item" id="gift-2">
+          <img class="gift-img" src="https://www.cosyrae.com/cdn/shop/files/leuchthalsband-checkout._5323f839-0507-424e-8e6f-fddc19785d2c.webp?v=1769505148&width=200" alt="Light-Up Collar">
+          <div class="gift-name">Zenmimo™ Light-Up Collar</div>
+          <div class="gift-price">€29.95</div>
+          <button class="toggle-btn on" aria-label="Toggle collar" onclick="toggleGift(this)"></button>
+        </div>
+        <div class="gift-item" id="gift-3">
+          <img class="gift-img" src="https://www.cosyrae.com/cdn/shop/files/kotbeutelspender-checkout._3d1110ce-ffce-485e-87df-0e6f8d841085.webp?v=1769505147&width=200" alt="Bag Dispenser">
+          <div class="gift-name">Zenmimo™ Poo Bag Dispenser</div>
+          <div class="gift-price">€19.95</div>
+          <button class="toggle-btn on" aria-label="Toggle bag dispenser" onclick="toggleGift(this)"></button>
+        </div>
+
+        <!-- Trust bar -->
+        <div class="trust-bar">
+          <div class="trust-item">
+            <img class="trust-icon" src="https://cdn.shopify.com/s/files/1/0745/8661/9956/files/Capture_d_ecran_2026-01-28_a_10.55.55.png?v=1769572576" alt="">
+            <span class="trust-text">90-day money-back guarantee</span>
+          </div>
+        </div>
+
+        <!-- Alerts -->
+        <div class="alert alert--danger">
+          <img class="alert-icon" src="https://cdn.shopify.com/s/files/1/0745/8661/9956/files/f68386d7-0e06-4a54-b969-b68e2a95d3ac.webp?v=1769572570" alt="">
+          <div>
+            <div class="alert-line">Beware of counterfeits on Amazon.</div>
+            <div class="alert-line">Exclusively available in this shop.</div>
+          </div>
+        </div>
+        <div class="alert alert--support">
+          <img class="alert-icon" src="https://cdn.shopify.com/s/files/1/0745/8661/9956/files/a6476a15-374a-4c1c-aed1-62451e2c99d1.webp?v=1769572571" alt="">
+          <div>
+            <div class="alert-line">Every purchase supports animal shelters.</div>
+          </div>
+        </div>
+
+      </div><!-- /product-info -->
+    </div><!-- /product-grid -->
+  </div>
+
+  <!-- SELL SECTION -->
+  <div class="page-width">
+    <section class="sell-section">
+      <div class="sell-grid">
+        <div class="sell-img sell-img-wrap">
+          <img src="https://www.cosyrae.com/cdn/shop/files/1fbe804e-278f-413e-9633-21d6c1cce62c.png?v=1769573508&width=900" alt="">
+        </div>
+        <div class="sell-text">
+          <p class="sell-eyebrow">Relieve yourself and your dog</p>
+          <h2 class="sell-heading">NO MORE DAILY LEASH BATTLES</h2>
+          <p class="sell-body">No more aching arms, no more embarrassing scenes in the park.<br><br>The
+            <strong>Zenmimo no-pull harness</strong> transforms every walk into what it should be: a relaxed moment with
+            your four-legged companion.
+          </p>
+          <a class="sell-cta" href="#product-top">DISCOVER THE OFFER</a>
+          <p class="sell-stock">⚠️ ALMOST SOLD OUT! ONLY 7 LEFT IN STOCK!</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- KNOWN-ON BAR -->
+  <div class="known-wrap">
+    <div class="known-text">AS SEEN ON</div>
+    <img class="known-logo" src="https://cdn.shopify.com/s/files/1/0745/8661/9956/files/Untitled_design_1.png?v=1769573367" alt="Media logos">
+  </div>
+
+  <!-- FEATURE CARDS -->
+  <div class="page-width">
+    <section class="features-section">
+      <h2 class="features-title">WHY THE ZENMIMO NO-PULL HARNESS IS SUPERIOR</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <img class="feature-card-img" src="https://www.cosyrae.com/cdn/shop/files/d9573690-91c1-418b-b69c-5e05cc8eb69c.jpg?v=1769574192&width=710" alt="">
+          <div class="feature-card-body">
+            <h3 class="feature-card-title">ADJUSTABLE FIT</h3>
+            <p class="feature-card-text">Smart 4-point adjustment adapts automatically and grows with your dog.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <img class="feature-card-img" src="https://www.cosyrae.com/cdn/shop/files/6398d1c1-bf10-4cf9-937f-9d2f20055e77.jpg?v=1769574136&width=710" alt="">
+          <div class="feature-card-body">
+            <h3 class="feature-card-title">FRONT NO-PULL CLIP</h3>
+            <p class="feature-card-text">Makes forward pulling impossible and gently, automatically redirects your dog.
+            </p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <img class="feature-card-img" src="https://www.cosyrae.com/cdn/shop/files/cc91e977-fb11-43e1-b670-7007b12d6faa.jpg?v=1769574198&width=710" alt="">
+          <div class="feature-card-body">
+            <h3 class="feature-card-title">ADVANCED CONTROL</h3>
+            <p class="feature-card-text">The built-in back handle allows instant control in emergencies without yanking
+              the lead.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <img class="feature-card-img" src="https://www.cosyrae.com/cdn/shop/files/b33c8cb7-1431-48e2-915a-c416f5912809.jpg?v=1769574212&width=710" alt="">
+          <div class="feature-card-body">
+            <h3 class="feature-card-title">BREATHABLE MATERIAL</h3>
+            <p class="feature-card-text">Mesh fabric prevents overheating and ensures all-day comfort.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <img class="feature-card-img" src="https://www.cosyrae.com/cdn/shop/files/9b7f050c-0bb1-4c66-9572-093fba85d317.jpg?v=1769574221&width=710" alt="">
+          <div class="feature-card-body">
+            <h3 class="feature-card-title">VISIBLE AT NIGHT</h3>
+            <p class="feature-card-text">Reflective design ensures visibility at dusk and during night-time walks.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <img class="feature-card-img" src="https://www.cosyrae.com/cdn/shop/files/345d50a6-f0ef-4b07-a1e9-6c135ec9db49.jpg?v=1769574232&width=710" alt="">
+          <div class="feature-card-body">
+            <h3 class="feature-card-title">DUAL FUNCTION</h3>
+            <p class="feature-card-text">Front for training, back for relaxed walks — maximum flexibility for every
+              moment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- REVIEWS -->
+  <section class="reviews-section">
+    <div class="page-width">
+      <div class="reviews-header">
+        <h2 class="reviews-title">1,630+ SATISFIED DOG OWNERS</h2>
+        <div class="reviews-subtitle">Excellent <strong>4.8</strong> / 5 ★★★★★</div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">My Emma understood from the second walk that pulling wasn't a good idea. She accepted
+            it straight away. No more choking — no pressure on her throat at all. Best harness ever. I've already
+            recommended it to others.</p>
+          <div class="review-author-wrap">
+            <img class="review-avatar" src="https://www.cosyrae.com/cdn/shop/files/portrait-d-une-belle-femme-avec-son-chien-33398322.webp?v=1771729593&width=100" alt="">
+            <span class="review-name">Alessia S.</span>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Very happy with the no-pull harness. Nala walks much more calmly on the lead now —
+            everything is far more relaxed and walks with her have become a real pleasure again. Thanks also for the
+            free lead, collar and bag dispenser.</p>
+          <div class="review-author-wrap">
+            <img class="review-avatar" src="https://www.cosyrae.com/cdn/shop/files/c92e4a1b-8e9e-49cd-80c8-b6750f8bea90.jpg?v=1769574580&width=100" alt="">
+            <span class="review-name">Luca B.</span>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">I was genuinely desperate — my German Shepherd pulled constantly and I couldn't keep
+            up. With this harness it was like a miracle. He barely pulls at all now.</p>
+          <div class="review-author-wrap">
+            <img class="review-avatar" src="https://www.cosyrae.com/cdn/shop/files/b6b78f03-c987-4a13-9cb0-5e369af2ae2b.jpg?v=1769574597&width=100" alt="">
+            <span class="review-name">Martina P.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIZE GUIDE SECTION -->
+  <div class="page-width">
+    <section class="sell-section">
+      <div class="sell-grid">
+        <div class="sell-img sell-img-wrap">
+          <img src="https://cdn.shopify.com/s/files/1/0814/2576/0471/files/Weight.png?v=1774361608" alt="Size chart">
+        </div>
+        <div class="sell-text">
+          <p class="sell-eyebrow">Find the right size</p>
+          <h2 class="sell-heading">CHOOSE THE PERFECT FIT</h2>
+          <p class="sell-body">A quick glance at our size chart will find the right choice for your four-legged friend.
+            If your dog falls between two sizes, go for the larger — the adjustable straps will give a perfect,
+            personalised fit.</p>
+          <a class="sell-cta" href="#product-top">DISCOVER THE OFFER</a>
+          <p class="sell-stock">⚠️ ALMOST SOLD OUT! ONLY 7 LEFT IN STOCK!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sell-section">
+      <div class="sell-grid reverse">
+        <div class="sell-img sell-img-wrap">
+          <img src="https://cdn.shopify.com/s/files/1/0814/2576/0471/files/colors_en_uk.png?v=1774361608" alt="4 colours">
+        </div>
+        <div class="sell-text">
+          <p class="sell-eyebrow">4 different colours</p>
+          <h2 class="sell-heading">WHICH COLOUR IS PERFECT FOR YOUR DOG?</h2>
+          <p class="sell-body">Available in <strong>BLACK</strong> (classic and easy to maintain), <strong>RED</strong>
+            (bold and vibrant), <strong>PINK</strong> (bright and cheerful) and <strong>BLUE</strong> (modern and
+            stylish).</p>
+          <a class="sell-cta" href="#product-top">DISCOVER THE OFFER</a>
+          <p class="sell-stock">⚠️ ALMOST SOLD OUT! ONLY 7 LEFT IN STOCK!</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- STEPS -->
+  <section class="steps-section">
+    <div class="page-width">
+      <div class="steps-title">HOW TO USE THE ZENMIMO NO-PULL HARNESS</div>
+      <div class="steps-sub">TRANSFORM YOUR WALK IN A FEW SIMPLE STEPS…</div>
+      <div class="steps-grid">
+        <div>
+          <div class="step-img-wrap"><img src="https://cdn.shopify.com/s/files/1/0745/8661/9956/files/bf7cf333-326d-4ab1-9ebb-faf838efba59.avif?v=1769599361" alt="Step 1">
+          </div>
+          <div class="step-pill">STEP 1</div>
+          <div class="step-heading">ADJUST THE FIT</div>
+          <p class="step-text">Adjust the straps until the Zenmimo harness feels comfortable and secure.</p>
+        </div>
+        <div>
+          <div class="step-img-wrap"><img src="https://cdn.shopify.com/s/files/1/0745/8661/9956/files/005647aa-27e0-4494-b438-859fede00439.avif?v=1769599361" alt="Step 2">
+          </div>
+          <div class="step-pill">STEP 2</div>
+          <div class="step-heading">ATTACH THE LEAD</div>
+          <p class="step-text">Clip the lead to the special no-pull clip on the chest of the harness.</p>
+        </div>
+        <div>
+          <div class="step-img-wrap"><img src="https://cdn.shopify.com/s/files/1/0745/8661/9956/files/601cdf80-da88-4796-bb6f-4c00dfdb3166.avif?v=1769599361" alt="Step 3">
+          </div>
+          <div class="step-pill">STEP 3</div>
+          <div class="step-heading">RELAX!</div>
+          <p class="step-text">Enjoy the walk together — pull-free.</p>
+        </div>
+      </div>
+      <a class="steps-cta" href="#product-top">DISCOVER THE OFFER</a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <div class="page-width">
+    <section class="faq-section">
+      <h2 class="faq-title">FAQ</h2>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">How does the Zenmimo no-pull harness work?<svg class="faq-caret" viewBox="0 0 10 6" width="14" fill="currentColor"><path fill-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z"/></svg></button>
+        <div class="faq-answer">The Zenmimo no-pull harness distributes pressure evenly across your dog's body when they
+          pull. This gently redirects the pulling force and naturally encourages your dog to walk calmly by your side —
+          giving you more control and far more enjoyable walks.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">Is it suitable for all breeds and sizes?<svg class="faq-caret" viewBox="0 0 10 6" width="14" fill="currentColor"><path fill-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z"/></svg></button>
+        <div class="faq-answer">Yes! Every dog is unique, which is why the Zenmimo harness comes in several sizes from S
+          to XL. Our size guide makes it easy to find the right fit. The adjustable straps ensure a comfortable, secure
+          fit regardless of breed or body shape.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">Why is a harness better than a collar?<svg class="faq-caret" viewBox="0 0 10 6" width="14" fill="currentColor"><path fill-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z"/></svg></button>
+        <div class="faq-answer">A harness spreads the pulling force across a larger surface area, reducing pressure on
+          your dog's neck and back. This means greater safety, a lower risk of injury, and better control — especially
+          for dogs still learning to walk on a lead.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">How long until I see results?<svg class="faq-caret" viewBox="0 0 10 6" width="14" fill="currentColor"><path fill-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 000-.708z"/></svg></button>
+        <div class="faq-answer">It depends on the dog. Some start walking more calmly after just a few walks; others may
+          need a little longer. With patience, positive reinforcement and the Zenmimo harness, you'll see clear, steady
+          improvement.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">Will it completely stop pulling?<svg class="faq-caret" viewBox="0 0 10 6" width="14" fill="currentColor"><path fill-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z"/></svg></button>
+        <div class="faq-answer">The harness is designed to significantly reduce pulling and gently redirect your dog.
+          Stopping pulling entirely also requires some training, but combined with the Zenmimo harness everything
+          becomes much easier and more relaxed.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">Is it escape-proof?<svg class="faq-caret" viewBox="0 0 10 6" width="14" fill="currentColor"><path fill-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z"/></svg></button>
+        <div class="faq-answer">Yes. Safety is a priority for Zenmimo. The harness features a robust, adjustable design
+          that provides a secure hold and prevents your dog from slipping out during walks, so you can enjoy your outing
+          with complete peace of mind.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">Can I also use the Zenmimo harness in the car?<svg class="faq-caret" viewBox="0 0 10 6" width="14" fill="currentColor"><path fill-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z"/></svg></button>
+        <div class="faq-answer">Absolutely! The Zenmimo harness is versatile and suitable for many situations: walks,
+          jogging, hiking or car journeys when used with a dog seat belt. It guarantees comfort, control and safety in
+          every activity.</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="spacer-sticky"></div>
+
+  <!-- STICKY ATC -->
+  <div class="sticky-atc" id="sticky-atc">
+    <img class="sticky-atc-img" id="sticky-img" src="https://cdn.shopify.com/s/files/1/0995/7736/4761/files/p2-c-schwarz.webp?v=1774273044" alt="">
+    <div class="sticky-atc-info">
+      <div class="sticky-atc-name">Zenmimo™ No-Pull Harness</div>
+      <div class="sticky-atc-price" id="sticky-price">€59.95 <s
+          style="font-size:0.8125rem;font-weight:400;color:#88a2c8">€65.95</s></div>
+    </div>
+    <button class="sticky-atc-btn" onclick="addToCart()">ADD TO CART</button>
+  </div>
+
+  <!-- WAVE + FOOTER -->
+  <div class="wave-divider">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none">
+      <path d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z" fill="#121212" />
+    </svg>
+  </div>
+  <footer class="footer">
+    <div class="page-width">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-heading" style="font-size:1.25rem;margin-bottom:.8rem">Zenmimo™</div>
+          <p style="font-size:0.875rem;opacity:.6;line-height:1.6">The no-pull harness loved by dog owners across the UK
+            &
+            Europe.</p>
+        </div>
+        <div>
+          <div class="footer-heading">Useful Links</div>
+          <div class="footer-links">
+            <a href="#">Home</a>
+            <a href="#">Collections</a>
+            <a href="#">Track my order</a>
+            <a href="#">Contact us</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-heading">Legal</div>
+          <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Shipping & Returns</a>
+            <a href="#">Refund Policy</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026, Zenmimo™ — All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- SIZE MODAL -->
+  <div class="modal-overlay" id="size-modal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="document.getElementById('size-modal').classList.remove('open')">×</button>
+      <h2 class="modal-title">Size Chart</h2>
+      <img src="https://www.cosyrae.com/cdn/shop/files/3_c83ebdb3-1bde-4af0-b380-1a74d4baa830.png?v=1770604823&width=800" alt="Size chart" style="width:100%;border-radius:.8rem">
+    </div>
+  </div>
+
+  <script>
+    var VARIANT_MAP = {
+      'Black/S':  52149669036313,
+      'Black/M':  52149669069081,
+      'Black/L':  52149669101849,
+      'Black/XL': 52149669134617,
+      'Red/S':    52149669167385,
+      'Red/M':    52149669200153,
+      'Red/L':    52149669232921,
+      'Red/XL':   52149669265689,
+      'Pink/S':   52149669298457,
+      'Pink/M':   52149669331225,
+      'Pink/L':   52149669363993,
+      'Pink/XL':  52149669396761,
+      'Blue/S':   52149669429529,
+      'Blue/M':   52149669462297,
+      'Blue/L':   52149669495065,
+      'Blue/XL':  52149669527833
+    };
+
+    var COLOUR_IMAGES = {
+      'Black': 'https://cdn.shopify.com/s/files/1/0995/7736/4761/files/p2-c-schwarz.webp?v=1774273044',
+      'Red':   'https://cdn.shopify.com/s/files/1/0995/7736/4761/files/p2-c-rot.webp?v=1774273044',
+      'Pink':  'https://cdn.shopify.com/s/files/1/0995/7736/4761/files/p2-c-pink.webp?v=1774273044',
+      'Blue':  'https://cdn.shopify.com/s/files/1/0995/7736/4761/files/p2-c-hellblau.webp?v=1774273044'
+    };
+
+    var BUNDLE_PRICES = {
+      0: { price: '€59.95', compare: '€65.95' },
+      1: { price: '€79.95', compare: '€131.90' },
+      2: { price: '€99.95', compare: '€197.85' }
+    };
+
+    function switchImg(el, src) {
+      document.getElementById('main-img').src = src;
+      var stickyImg = document.getElementById('sticky-img');
+      if (stickyImg) stickyImg.src = src;
+      document.querySelectorAll('#thumbs li').forEach(function(li){ li.classList.remove('active'); });
+      el.classList.add('active');
+    }
+
+    function setMainImage(src) {
+      var img = document.getElementById('main-img');
+      img.style.opacity = '0';
+      setTimeout(function(){ img.src = src; img.style.opacity = '1'; }, 280);
+      var stickyImg = document.getElementById('sticky-img');
+      if (stickyImg) stickyImg.src = src;
+    }
+
+    function onBundleColourChange(sel) {
+      var bundleOption = sel.closest('.bundle-option');
+      var allColourSels = bundleOption.querySelectorAll('.bundle-colour-sel');
+      if (sel === allColourSels[0]) {
+        var colour = sel.value;
+        if (COLOUR_IMAGES[colour]) {
+          setMainImage(COLOUR_IMAGES[colour]);
+        }
+      }
+    }
+
+    function selectBundle(el) {
+      document.querySelectorAll('.bundle-option').forEach(function(b){ b.classList.remove('selected'); });
+      el.classList.add('selected');
+      setFeedback('', '');
+
+      var firstColourSel = el.querySelector('.bundle-colour-sel');
+      if (firstColourSel && COLOUR_IMAGES[firstColourSel.value]) {
+        setMainImage(COLOUR_IMAGES[firstColourSel.value]);
+      }
+
+      var bundles = document.querySelectorAll('.bundle-option');
+      var idx = Array.from(bundles).indexOf(el);
+      var priceData = BUNDLE_PRICES[idx];
+      if (priceData) {
+        var stickyPrice = document.getElementById('sticky-price');
+        if (stickyPrice) {
+          stickyPrice.innerHTML = priceData.price + ' <s style="font-size:0.8125rem;font-weight:400;color:#88a2c8">' + priceData.compare + '</s>';
+        }
+      }
+    }
+
+    function toggleGift(btn) {
+      btn.classList.toggle('on');
+      var giftItem = btn.closest('.gift-item');
+      if (giftItem) {
+        giftItem.classList.toggle('gift-off', !btn.classList.contains('on'));
+      }
+    }
+
+    function toggleFaq(btn) {
+      btn.closest('.faq-item').classList.toggle('open');
+    }
+
+    window.addEventListener('scroll', function() {
+      var atc = document.getElementById('atc-main');
+      var sticky = document.getElementById('sticky-atc');
+      if (!atc) return;
+      sticky.classList.toggle('visible', atc.getBoundingClientRect().bottom < 0);
+    });
+
+    function setFeedback(msg, type) {
+      var el = document.getElementById('atc-feedback');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'atc-feedback' + (type ? ' ' + type : '');
+    }
+
+    async function addToCart() {
+      var selected = document.querySelector('.bundle-option.selected');
+      if (!selected) return;
+
+      var btn = document.getElementById('atc-main');
+      var colourSels = selected.querySelectorAll('.bundle-colour-sel');
+      var sizeSels   = selected.querySelectorAll('.bundle-size-sel');
+      var qty = colourSels.length;
+
+      var items = [];
+      for (var i = 0; i < qty; i++) {
+        var colour = colourSels[i].value;
+        var size   = sizeSels[i].value;
+        var key    = colour + '/' + size;
+        var variantId = VARIANT_MAP[key];
+        if (!variantId) {
+          setFeedback('Please select colour and size for all items.', 'error');
+          return;
+        }
+        items.push({ id: variantId, quantity: 1 });
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Adding…';
+      setFeedback('', '');
+
+      var resetTimer = setTimeout(function() {
+        btn.disabled = false;
+        btn.textContent = 'Add to Cart';
+      }, 5000);
+
+      try {
+        var res = await fetch('/cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: items })
+        });
+        var data = await res.json();
+
+        if (data.items && data.items.length > 0) {
+          clearTimeout(resetTimer);
+          setFeedback('✓ Added to cart!', 'success');
+          btn.textContent = '✓ ADDED!';
+          setTimeout(function(){
+            window.location.href = '/cart';
+            setTimeout(function(){
+              btn.disabled = false;
+              btn.textContent = 'Add to Cart';
+            }, 3000);
+          }, 1200);
+        } else {
+          clearTimeout(resetTimer);
+          setFeedback('Error: ' + (data.description || 'Please try again.'), 'error');
+          btn.disabled = false;
+          btn.textContent = 'Add to Cart';
+        }
+      } catch(err) {
+        clearTimeout(resetTimer);
+        setFeedback('Network error. Please try again.', 'error');
+        btn.disabled = false;
+        btn.textContent = 'Add to Cart';
+      }
+    }
+
+    (function(){
+      var STORAGE_KEY = 'zmTimerEnd';
+      var stored = sessionStorage.getItem(STORAGE_KEY);
+      var endTime;
+
+      if (stored) {
+        endTime = parseInt(stored, 10);
+      } else {
+        var mins = 60 + Math.floor(Math.random() * 120);
+        endTime = Date.now() + mins * 60 * 1000;
+        sessionStorage.setItem(STORAGE_KEY, endTime);
+      }
+
+      function tick() {
+        var secs = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
+        var h = Math.floor(secs / 3600);
+        var m = Math.floor((secs % 3600) / 60);
+        var s = secs % 60;
+        document.getElementById('t-h').textContent = String(h).padStart(2,'0');
+        document.getElementById('t-m').textContent = String(m).padStart(2,'0');
+        document.getElementById('t-s').textContent = String(s).padStart(2,'0');
+        if (secs === 0) { clearInterval(interval); }
+      }
+
+      tick();
+      var interval = setInterval(tick, 1000);
+    })();
+  </script>
+
+</body>
+
+</html>
